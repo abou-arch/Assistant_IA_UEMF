@@ -10,3 +10,6 @@ frontend/dist/
 # Secrets locaux
 .env
 *.tsbuildinfo
+
+# Index de test (EMBED_BACKEND=hash), reconstruit avec python -m rag.build_index
+rag/chroma_db_hash/
