@@ -87,7 +87,16 @@ python -m entrainement.entrainer_embeddings
 
 Le script affiche le recall avant et après, sur des formulations jamais vues. **@4** est le chiffre à suivre : l'assistant lit 4 fiches. S'il ne progresse pas, gardez le modèle d'origine.
 
-Aucun gain n'a encore été mesuré dans ce projet : c'est l'objet de cette étape.
+Résultat de référence, obtenu le 22 décembre 2026 avec les réglages par défaut et sans question supplémentaire (23 minutes sur processeur) :
+
+| Langue | Questions | @1 avant | @1 après | @4 avant | @4 après |
+|---|---|---|---|---|---|
+| FR | 23 | 56,5 % | 69,6 % | 87,0 % | 91,3 % |
+| EN | 23 | 82,6 % | 95,7 % | 95,7 % | 100 % |
+| AR | 22 | 72,7 % | 100 % | 95,5 % | 100 % |
+| **Toutes** | 68 | **70,6 %** | **88,2 %** | **92,6 %** | **97,1 %** |
+
+Le français reste le point faible. Le gain @4 ne porte que sur 3 questions, et les questions de test sont des reformulations ou des traductions de questions vues à l'entraînement : attendez-vous à moins bien sur de vraies questions d'étudiants. L'effet sur les réponses finales n'a pas été mesuré.
 
 Pour l'utiliser, modifiez `.env`, puis reconstruisez l'index. Sans cette reconstruction, les résultats n'ont aucun sens :
 
