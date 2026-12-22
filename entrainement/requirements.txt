@@ -1,0 +1,9 @@
+-r ../rag/requirements.txt
+# Installer d'abord PyTorch adapté à votre carte : https://pytorch.org/get-started/locally/
+datasets>=3.0
+accelerate>=1.0
+sentence-transformers>=3.3
+transformers>=4.56
+trl>=0.20
+peft>=0.13
+bitsandbytes>=0.44; platform_system != "Darwin"

@@ -13,3 +13,8 @@ frontend/dist/
 
 # Index de test (EMBED_BACKEND=hash), reconstruit avec python -m rag.build_index
 rag/chroma_db_hash/
+
+# Entraînement : fichiers régénérables ou trop lourds pour Git
+entrainement/donnees/
+entrainement/modeles/
+entrainement/rapports/

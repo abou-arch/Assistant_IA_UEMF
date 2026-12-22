@@ -30,6 +30,8 @@ La base de connaissances existe déjà : `base_QR_EIDIA.xlsx` → `base_QR_EIDIA
 | [Contrat d'API](02-contrat-api.md) | **Front + back : la référence commune** |
 | [Guide back-end](03-backend.md) | Équipe back-end |
 | [Guide front-end](04-frontend.md) | Équipe front-end |
+| [Revue du projet](05-revue.md) | Tous |
+| [Guide d'entraînement](../entrainement/README.md) | Personne chargée des modèles |
 
 Les diagrammes sont en Mermaid : ils s'affichent directement sur GitHub. Dans VS Code, installer l'extension *Markdown Preview Mermaid Support* ; pour une image (rapport, soutenance), coller le bloc dans [mermaid.live](https://mermaid.live) et exporter en PNG/SVG.
 
