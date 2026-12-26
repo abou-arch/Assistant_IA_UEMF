@@ -10,6 +10,11 @@ from .corpus import indexables, load_fiches
 from .embeddings import embed
 
 
+def _texte_indexe(fiche: dict) -> str:
+    questions = [fiche.get(champ, "") for champ in ("variante", "question_en", "question_ar")]
+    return "\n".join([fiche["texte_a_indexer"], *(q for q in questions if q)])
+
+
 def build() -> int:
     fiches = indexables(load_fiches())
     client = chromadb.PersistentClient(path=str(config.CHROMA_DIR))
@@ -19,7 +24,8 @@ def build() -> int:
         pass
     col = client.create_collection(config.COLLECTION, metadata={"hnsw:space": "cosine"})
 
-    texts = [f["texte_a_indexer"] for f in fiches]
+    documents = [f["texte_a_indexer"] for f in fiches]
+    texts = [_texte_indexe(f) for f in fiches]
     metas = [{
         "categorie": f["categorie"],
         "validite": f["validite"],
@@ -28,7 +34,7 @@ def build() -> int:
         "orientation": f["orientation"],
         "sources": json.dumps(f["sources"], ensure_ascii=False),
     } for f in fiches]
-    col.add(ids=[f["id"] for f in fiches], documents=texts,
+    col.add(ids=[f["id"] for f in fiches], documents=documents,
             embeddings=embed(texts, "passage").tolist(), metadatas=metas)
 
     manifest = {

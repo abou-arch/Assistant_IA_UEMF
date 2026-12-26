@@ -21,7 +21,7 @@ class Answer:
     sources: list[dict] = field(default_factory=list)
     fiches: list[str] = field(default_factory=list)
     orientation: str = ""
-    grounded: bool = True      # False = repli sans appel au LLM (rien de pertinent trouvé)
+    grounded: bool = True      # False = repli ou réponse sans citation vérifiable
     top_score: float = 0.0
 
 
@@ -89,7 +89,9 @@ def answer(question: str, history: list[dict] | None = None) -> Answer:
 
     ids = {h.id: h for h in hits}
     cited = [i for i in dict.fromkeys(re.findall(r"\[(Q\d{3})\]", text)) if i in ids]
-    used = [ids[i] for i in cited] or [hits[0]]       # repli : la fiche la plus proche
+    if not cited:
+        return Answer(text, lang, grounded=False, top_score=hits[0].score)
+    used = [ids[i] for i in cited]
     orientation = next((h.orientation for h in used if h.orientation), "")
     return Answer(text, lang, sources=_collect_sources(used), fiches=[h.id for h in used],
                   orientation=orientation, top_score=hits[0].score)

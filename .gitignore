@@ -13,6 +13,7 @@ frontend/dist/
 
 # Index de test (EMBED_BACKEND=hash), reconstruit avec python -m rag.build_index
 rag/chroma_db_hash/
+rag/rag_EIDIA.zip
 
 # Entraînement : fichiers régénérables ou trop lourds pour Git
 entrainement/donnees/

@@ -20,7 +20,8 @@ from .preparer_donnees import DONNEES, ICI, lire
 
 def nombres(texte: str) -> set[str]:
     """Nombres d'au moins 2 chiffres, sans espaces de milliers (« 65 700 » = « 65700 »)."""
-    colle = re.sub(r"(?<=\d)[\s\u00a0\u202f.,](?=\d{3}(?!\d))", "", re.sub(r"\[Q\d{3}\]", "", texte))
+    sans_citations = re.sub(r"\[(?:fiche\s+)?Q\d{3}\]", "", texte, flags=re.IGNORECASE)
+    colle = re.sub(r"(?<=\d)[\s\u00a0\u202f.,](?=\d{3}(?!\d))", "", sans_citations)
     return set(re.findall(r"\d{2,}", colle))
 
 

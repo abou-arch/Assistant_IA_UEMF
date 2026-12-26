@@ -3,6 +3,7 @@ os.environ["EMBED_BACKEND"] = "hash"
 os.environ["CHROMA_DIR"] = tempfile.mkdtemp()
 
 import pytest
+from entrainement.evaluer import nombres
 from rag import build_index, config, pipeline, retriever
 
 
@@ -32,6 +33,11 @@ def test_language_detection():
     assert d("Quels sont les frais de scolarité ?") == "fr"
 
 
+def test_nombres_ignore_fiche_citations():
+    assert nombres("Réponse [Q001] et [Fiche Q026].") == set()
+    assert nombres("Valable en 2026 [fiche Q001].") == {"2026"}
+
+
 def _fake_llm(system, messages, max_tokens=600):
     first_id = re.search(r'<fiche id="(Q\d{3})"', messages[-1]["content"]).group(1)
     return f"Réponse de test [{first_id}] et une fausse citation [Q999]."
@@ -42,6 +48,25 @@ def test_pipeline_keeps_only_real_citations(monkeypatch):
     res = pipeline.answer("Comment candidater à l'EIDIA ?")
     assert res.fiches and "Q999" not in res.fiches
     assert all(s["url"] for s in res.sources)       # jamais de source sans URL
+
+
+def test_pipeline_does_not_attribute_uncited_answers(monkeypatch):
+    monkeypatch.setattr(pipeline.llm, "complete", lambda *a, **k: "Je ne peux pas répondre.")
+    res = pipeline.answer("Comment candidater à l'EIDIA ?")
+    assert res.answer == "Je ne peux pas répondre."
+    assert not res.grounded
+    assert res.fiches == []
+    assert res.sources == []
+
+
+def test_index_includes_alternative_questions():
+    from rag.corpus import load_fiches
+
+    fiche = next(f for f in load_fiches() if f["id"] == "Q001")
+    texte = build_index._texte_indexe(fiche)
+    assert fiche["variante"] in texte
+    assert fiche["question_en"] in texte
+    assert fiche["question_ar"] in texte
 
 
 def test_fallback_without_llm(monkeypatch):
