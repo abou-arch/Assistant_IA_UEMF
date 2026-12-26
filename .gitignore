@@ -19,3 +19,7 @@ rag/rag_EIDIA.zip
 entrainement/donnees/
 entrainement/modeles/
 entrainement/rapports/
+!entrainement/rapports/
+entrainement/rapports/*
+!entrainement/rapports/avant.csv
+!entrainement/rapports/apres.csv
